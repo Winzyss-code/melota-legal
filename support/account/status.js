@@ -1,6 +1,10 @@
 // The app holds the device-specific PKCE verifier. Only a single, short-lived
 // code can be handed back to Melota. Never forward a session or a destination.
 (() => {
+  if (!location.search && !location.hash) {
+    location.replace("https://getmelota.app/support/account/")
+    return
+  }
   const fragment = new URLSearchParams(location.hash.slice(1))
   const query = new URLSearchParams(location.search)
   const code = query.get("code")
@@ -45,6 +49,7 @@
     reset.hidden = !recovery && !failed
     if (ru) {
       if (!canOpen) reset.textContent = "Запросить новую ссылку в Melota"
+      support.href = "https://getmelota.app/ru/support/"
       support.textContent = "Поддержка Melota"
     }
     document.title = heading.textContent + " · Melota"
